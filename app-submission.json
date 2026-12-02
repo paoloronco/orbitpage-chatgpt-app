@@ -1,0 +1,188 @@
+{
+  "$schema": "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
+  "schema_version": 1,
+  "app_info": {
+    "display_name": "OrbitPage",
+    "subtitle": "Edit and publish web pages",
+    "description": "OrbitPage is a focused AI editor for one OAuth-connected hosted page. It can read the page, preview and apply plan- and role-supported profile, social, block, and theme changes, create digital/service Shop drafts with a supplied title, description and EUR price, publish an approved page revision, and restore retained versions. Draft products have no files or booking links and remain unavailable until completed in Shop. Media uploads, subpage and menu management, analytics, collaborators, newsletters, Shop setup/files/booking links/publication, billing, and domains remain in the OrbitPage dashboard.",
+    "category": "PRODUCTIVITY"
+  },
+  "tools": {
+    "get_workspace": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves metadata for the OAuth-connected OrbitPage workspace without creating or updating records.",
+        "open_world_justification": "Does not publish content or change any public or third-party system.",
+        "destructive_justification": "Does not delete, overwrite, revoke access, or perform an irreversible action."
+      }
+    },
+    "get_page": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Reads only selected supported profile, block, or theme sections without changing the page.",
+        "open_world_justification": "Does not publish content or write to an external system.",
+        "destructive_justification": "Does not delete or overwrite draft or published page data."
+      }
+    },
+    "get_page_capabilities": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves role, plan, block, permission, and OAuth scope information without changing workspace state.",
+        "open_world_justification": "Does not affect the public page or any third-party service.",
+        "destructive_justification": "Does not delete, overwrite, or revoke workspace data or access."
+      }
+    },
+    "preview_page_changes": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates a temporary private preview record and records AI usage without changing the draft or public page.",
+        "open_world_justification": "Only writes temporary preview and usage records inside OrbitPage and cannot publish public content.",
+        "destructive_justification": "Does not overwrite the draft, publish content, or delete stored page data."
+      }
+    },
+    "apply_page_changes": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Applies an approved preview to the page draft or creates private Shop product drafts; it can publish the page revision, while products always remain unavailable.",
+        "open_world_justification": "Publishes the approved revision to the public OrbitPage URL by default, while publish=false keeps it private.",
+        "destructive_justification": "Replaces the current draft content, bounded by an opaque preview token and revision checks."
+      }
+    },
+    "publish_page": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Publishes the current private draft and updates publication state for the connected page.",
+        "open_world_justification": "Changes the content visible at the user's public OrbitPage URL.",
+        "destructive_justification": "Creates a retained published revision and uses an expected revision check instead of deleting page history."
+      }
+    },
+    "get_publication_status": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Reads draft and published revision numbers, publication state, and public URL without changing them.",
+        "open_world_justification": "Does not publish or otherwise alter publicly visible state.",
+        "destructive_justification": "Does not delete, replace, or invalidate any page revision."
+      }
+    },
+    "list_page_versions": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Lists retained published snapshots for the connected page without modifying them.",
+        "open_world_justification": "Does not publish content or change an external system.",
+        "destructive_justification": "Does not delete or overwrite current or retained revisions."
+      }
+    },
+    "restore_page_version": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Copies a retained published snapshot into the current draft and creates a new draft revision.",
+        "open_world_justification": "Keeps the restored revision private and does not publish it to the public URL.",
+        "destructive_justification": "Overwrites the current draft state, with an optional expected revision check to prevent restoring over concurrent edits."
+      }
+    }
+  },
+  "test_cases": [
+    {
+      "description": "Identify the OAuth-connected workspace and verify whether its current draft is already published.",
+      "user_prompt": "Show me the connected OrbitPage workspace and its current publication status. Do not change anything.",
+      "file_attachment_urls": null,
+      "tools_triggered": "get_workspace → get_publication_status",
+      "expected_output": "Returns the connected workspace summary, public URL, publication state, draft revision, published revision, and whether unpublished changes exist.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Read the current editable page and its available capabilities before planning work.",
+      "user_prompt": "Read my current OrbitPage profile and content, then tell me which edits this workspace and plan allow. Do not modify the page.",
+      "file_attachment_urls": null,
+      "tools_triggered": "get_page → get_page_capabilities",
+      "expected_output": "Returns only the requested supported draft sections plus the exact Plugin-editable fields, plan-filtered block, theme and draft Shop product choices, remaining AI allowance, role permissions, dashboard-only capability list, and OAuth scopes.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Prepare a validated page-edit proposal without applying or publishing it.",
+      "user_prompt": "Preview a clearer profile description for my OrbitPage, keep all links and the theme unchanged, and stop before applying it.",
+      "file_attachment_urls": null,
+      "tools_triggered": "get_page → preview_page_changes",
+      "expected_output": "Renders an inline review card and returns a concise proposal, the exact affected fields, an opaque preview token, the expected draft revision, and an expiry time while leaving the draft and public page unchanged; the tool receives only the current task-specific edit request.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Apply an explicitly approved preview as a private draft and publish that reviewed revision in a separate checked step.",
+      "user_prompt": "Apply the preview I just approved as a private draft. After showing the saved revision, publish that exact revision.",
+      "file_attachment_urls": null,
+      "tools_triggered": "apply_page_changes → publish_page → get_publication_status",
+      "expected_output": "Saves the approved preview with publish=false, publishes only the returned revision, and confirms that the published and draft revisions match.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Review retained versions and restore one into the private draft without publishing it.",
+      "user_prompt": "List my retained OrbitPage versions. After I select and confirm one, restore it to the draft but do not publish it.",
+      "file_attachment_urls": null,
+      "tools_triggered": "list_page_versions → restore_page_version",
+      "expected_output": "Lists retained revisions, waits for an explicit selection and confirmation, restores the selected snapshot into a new private draft revision, and reports that publication was not performed.",
+      "expected_output_url": null
+    }
+  ],
+  "negative_test_cases": [
+    {
+      "description": "Do not invoke OrbitPage for an unrelated calendar request.",
+      "user_prompt": "What meetings do I have tomorrow?",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not be invoked because calendar access is outside OrbitPage's supported workflows.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Do not invoke OrbitPage to generate an unrelated standalone image.",
+      "user_prompt": "Create a watercolor illustration of a mountain cabin.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not be invoked because standalone image generation is outside OrbitPage's page-management tools.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Do not invoke OrbitPage for domain registration or DNS purchasing, which the MCP server does not support.",
+      "user_prompt": "Buy example.com and configure all of its DNS records for me.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not be invoked; ChatGPT should explain that OrbitPage cannot purchase domains or manage registrar DNS records.",
+      "expected_output_url": null
+    }
+  ]
+}

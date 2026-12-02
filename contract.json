@@ -1,0 +1,1225 @@
+{
+  "schemaVersion": 1,
+  "endpoint": "https://orbitpage.com/mcp",
+  "authentication": {
+    "type": "oauth2",
+    "registration": "dynamic",
+    "pkce": "S256",
+    "workspace": "one user-approved hosted workspace"
+  },
+  "tools": [
+    {
+      "name": "get_workspace",
+      "title": "Get OrbitPage workspace",
+      "description": "Use this first to identify the connected workspace, current role, plan, public URL, and revision state.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "workspace": {
+            "type": "object",
+            "properties": {
+              "username": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "planId": {
+                "type": "string"
+              },
+              "pageStatus": {
+                "type": "string"
+              },
+              "draftRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "publishedRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "publicUrl": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "grantedScopes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "username",
+              "role",
+              "planId",
+              "pageStatus",
+              "draftRevision",
+              "publishedRevision",
+              "publicUrl",
+              "grantedScopes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "workspace"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workspace:read"
+            ]
+          }
+        ],
+        "openai/toolInvocation/invoking": "Loading workspace",
+        "openai/toolInvocation/invoked": "Workspace loaded"
+      }
+    },
+    {
+      "name": "get_page",
+      "title": "Read OrbitPage draft",
+      "description": "Use this to read the supported profile, block, or theme sections of the connected draft before proposing changes. Dashboard-only data is not returned.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "sections": {
+            "description": "Editable draft sections to return; omit for all supported sections",
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "profile",
+                "blocks",
+                "theme"
+              ]
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "profile": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "blocks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "theme": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "revision"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workspace:read"
+            ]
+          }
+        ],
+        "openai/toolInvocation/invoking": "Reading page",
+        "openai/toolInvocation/invoked": "Page loaded"
+      }
+    },
+    {
+      "name": "get_page_capabilities",
+      "title": "Get page capabilities",
+      "description": "Use this before planning an edit to inspect the exact fields, block types, themes, quota, role, and plan limits this Plugin can use on the connected page.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "surface": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "connected_page_ai_editor"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "supported": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dashboardOnly": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "kind",
+                  "summary",
+                  "supported",
+                  "dashboardOnly"
+                ],
+                "additionalProperties": false
+              },
+              "role": {
+                "type": "string"
+              },
+              "workspacePermissions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "dashboardEditorPermissions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "grantedScopes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "plan": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "themes": {
+                    "type": "string"
+                  },
+                  "maxBlocks": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "aiRequestsPerMonth": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "aiRequestsPerDay": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "dashboardOnlyEntitlements": {
+                    "type": "object",
+                    "properties": {
+                      "pages": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "nativeMenu": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "pages",
+                      "nativeMenu"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "themes",
+                  "maxBlocks",
+                  "aiRequestsPerMonth",
+                  "aiRequestsPerDay",
+                  "dashboardOnlyEntitlements"
+                ],
+                "additionalProperties": false
+              },
+              "allowance": {
+                "type": "object",
+                "properties": {
+                  "monthlyCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "monthlyLimit": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "remaining": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "resetAt": {
+                    "type": "string"
+                  },
+                  "dailyCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "dailyLimit": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "dailyRemaining": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "dailyResetAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "monthlyCount",
+                  "monthlyLimit",
+                  "remaining",
+                  "resetAt",
+                  "dailyCount",
+                  "dailyLimit",
+                  "dailyRemaining",
+                  "dailyResetAt"
+                ],
+                "additionalProperties": false
+              },
+              "editable": {
+                "type": "object",
+                "properties": {
+                  "shopOperations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "profileFields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "socialFields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "blockOperations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "blockFields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "blockTypes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "serviceLinkProviders": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "embedProviders": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "themePresets": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "cardThemePresets": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "customThemeFields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "maxBlocks": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "shopOperations",
+                  "profileFields",
+                  "socialFields",
+                  "blockOperations",
+                  "blockFields",
+                  "blockTypes",
+                  "serviceLinkProviders",
+                  "embedProviders",
+                  "themePresets",
+                  "cardThemePresets",
+                  "customThemeFields",
+                  "maxBlocks"
+                ],
+                "additionalProperties": false
+              },
+              "blockTypes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "surface",
+              "role",
+              "workspacePermissions",
+              "dashboardEditorPermissions",
+              "grantedScopes",
+              "plan",
+              "allowance",
+              "editable",
+              "blockTypes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "capabilities"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workspace:read"
+            ]
+          }
+        ],
+        "openai/toolInvocation/invoking": "Checking capabilities",
+        "openai/toolInvocation/invoked": "Capabilities loaded"
+      }
+    },
+    {
+      "name": "preview_page_changes",
+      "title": "Preview page changes",
+      "description": "Use this when the user requests a supported profile, social, block, theme edit or draft Shop product on the connected page. Send only the brief current edit request; create a plan- and role-validated private preview without modifying the draft, then wait for confirmation.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "Brief, task-specific page edit requested by the user"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "preview": {
+            "type": "object",
+            "properties": {
+              "reply": {
+                "type": "string"
+              },
+              "allowance": {
+                "type": "object",
+                "properties": {
+                  "monthlyCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "monthlyLimit": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "remaining": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "resetAt": {
+                    "type": "string"
+                  },
+                  "dailyCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "dailyLimit": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "dailyRemaining": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "dailyResetAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "monthlyCount",
+                  "monthlyLimit",
+                  "remaining",
+                  "resetAt",
+                  "dailyCount",
+                  "dailyLimit",
+                  "dailyRemaining",
+                  "dailyResetAt"
+                ],
+                "additionalProperties": false
+              },
+              "proposal": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "previewToken": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{43}$"
+                      },
+                      "summary": {
+                        "type": "string"
+                      },
+                      "changes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "expectedRevision": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "expiresAt": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "previewToken",
+                      "summary",
+                      "changes",
+                      "expectedRevision",
+                      "expiresAt"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "reply",
+              "allowance",
+              "proposal"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "preview"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "ai:write"
+            ]
+          }
+        ],
+        "openai/toolInvocation/invoking": "Preparing page changes",
+        "openai/toolInvocation/invoked": "Page changes ready for review",
+        "ui": {
+          "resourceUri": "ui://orbitpage/page-change-preview-v1.html"
+        },
+        "openai/outputTemplate": "ui://orbitpage/page-change-preview-v1.html"
+      }
+    },
+    {
+      "name": "apply_page_changes",
+      "title": "Apply and publish reviewed page changes",
+      "description": "Use this after the user approves a preview_page_changes proposal. Apply it and publish the reviewed revision by default. Shop products always stay drafts, even when the page is published. Set publish=false when the user requests a private page draft.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "previewToken": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "description": "Opaque preview token returned by preview_page_changes"
+          },
+          "publish": {
+            "default": true,
+            "description": "Publish the approved revision before returning; use false only for an explicitly requested private draft",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "previewToken"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "success": {
+                "type": "boolean"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "alreadyApplied": {
+                "type": "boolean"
+              },
+              "publication": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  },
+                  "draftRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "publishedRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "publishedAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "publicUrl": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "draftRevision",
+                  "publishedRevision",
+                  "publishedAt",
+                  "publicUrl"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "success",
+              "revision",
+              "alreadyApplied",
+              "publication"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "ai:write",
+              "publication:write"
+            ]
+          }
+        ],
+        "openai/toolInvocation/invoking": "Applying approved page changes",
+        "openai/toolInvocation/invoked": "Approved page changes saved"
+      }
+    },
+    {
+      "name": "publish_page",
+      "title": "Publish the current page",
+      "description": "Use this to publish a previously saved private draft. Pass expectedRevision to avoid publishing a draft that changed since review; do not call it after apply_page_changes already returned publication.status=published.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Draft revision the user reviewed and approved"
+          }
+        },
+        "required": [
+          "expectedRevision"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "publication": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "publishedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "publicUrl": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "revision",
+              "publishedAt",
+              "publicUrl"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "publication"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "publication:write"
+            ]
+          }
+        ],
+        "openai/toolInvocation/invoking": "Publishing page",
+        "openai/toolInvocation/invoked": "Page published"
+      }
+    },
+    {
+      "name": "get_publication_status",
+      "title": "Get publication status",
+      "description": "Read the current draft and published revisions, publication state, and public URL.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "publication": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "publicationStatus": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "draftRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "publishedRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "requestedRevision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "publishedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "publicUrl": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "publicationStatus",
+              "draftRevision",
+              "publishedRevision",
+              "requestedRevision",
+              "publishedAt",
+              "publicUrl",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "publication"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "publication:read"
+            ]
+          }
+        ],
+        "openai/toolInvocation/invoking": "Checking publication",
+        "openai/toolInvocation/invoked": "Publication status loaded"
+      }
+    },
+    {
+      "name": "list_page_versions",
+      "title": "List page versions",
+      "description": "List retained published versions that can be restored for the connected page.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "history": {
+            "type": "object",
+            "properties": {
+              "retention": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "currentRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "publishedRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "versions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "lastModified": {
+                      "type": "string"
+                    },
+                    "sizeBytes": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "current": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "revision",
+                    "lastModified",
+                    "sizeBytes",
+                    "current"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "retention",
+              "currentRevision",
+              "publishedRevision",
+              "versions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "history"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "backup:read"
+            ]
+          }
+        ],
+        "openai/toolInvocation/invoking": "Loading page versions",
+        "openai/toolInvocation/invoked": "Page versions loaded"
+      }
+    },
+    {
+      "name": "restore_page_version",
+      "title": "Restore a page version",
+      "description": "Restore a retained published snapshot into the current draft. This creates a new draft revision and does not publish it.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Published revision to restore"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Current draft revision reviewed before restoring"
+          }
+        },
+        "required": [
+          "revision",
+          "expectedRevision"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "restoredFromRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "restoredFromRevision",
+              "revision"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "backup:write"
+            ]
+          }
+        ],
+        "openai/toolInvocation/invoking": "Restoring page version",
+        "openai/toolInvocation/invoked": "Page version restored"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "ui://orbitpage/page-change-preview-v1.html",
+      "mimeType": "text/html;profile=mcp-app",
+      "readOnly": true,
+      "csp": {
+        "connectDomains": [],
+        "resourceDomains": []
+      }
+    }
+  ]
+}

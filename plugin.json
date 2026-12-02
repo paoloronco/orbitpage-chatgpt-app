@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "orbitpage",
+  "version": "1.0.0",
+  "description": "Read, review, edit and publish your hosted OrbitPage with explicit approval."
+}
