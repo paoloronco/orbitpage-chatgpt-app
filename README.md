@@ -17,7 +17,7 @@ review the preview, then approve what to save or publish.
 ## Use the app
 
 1. Open OrbitPage in ChatGPT and connect your OrbitPage account and workspace.
-2. Try: **“Make my introduction shorter and move my portfolio link to the top.”**
+2. Try: **“Move my portfolio link to the top.”**
 3. Review the proposal and tell ChatGPT whether to save a draft or publish it.
 
 Read your page, edit supported profile, link, block and theme settings, check

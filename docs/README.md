@@ -88,17 +88,18 @@ does not alter the official app or service.
 
 ## Promo and playback
 
-The [English MP4](../media/orbitpage-chatgpt-promo.mp4) promotes the app with the
-official OrbitPage logo, website palette and readable product examples. The
+The [14-second English MP4](../media/orbitpage-chatgpt-promo.mp4) shows one
+continuous conversation and one edit: moving a portfolio link to the top.
+It uses the official OrbitPage logo, website palette and readable text. The
 [README animation](../media/orbitpage-chatgpt-promo.gif) loops without a play
 button, subject to the reader's [GitHub motion preferences](https://docs.github.com/en/account-and-profile/how-tos/account-settings/managing-accessibility-settings#managing-motion).
-Click it to open the full-resolution MP4 with sound.
+Click it to open the full-resolution MP4. The promo has no audio track.
 
-The page uses OrbitPage's fictional creator demo. Before/after edits and the
-conversation illustrate the request, review and approval flow; they do not
-document an authenticated write or publication. The preview is captured from
-the actual read-only component with fictional data, enlarged for video.
-No account, workspace identifier, token or customer content is shown.
+The ChatGPT interface and conversation are illustrative mockups. The adjacent
+page uses captures of OrbitPage's fictional creator demo, with enlarged card
+text and animated reordering. The requested edit follows explicit approval;
+this is not a recording of an authenticated write or publication. No account,
+workspace identifier, token or customer content is shown.
 
 This promo is separate from the original provider-review walkthrough. Its
 replacement here does not update a directory submission. The review record
