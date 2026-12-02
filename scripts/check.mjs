@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { lstatSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -9,13 +9,14 @@ import { orbitPagePreviewWidgetHtml } from '../src/preview-widget.ts';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const expected = [
   '.gitattributes', '.gitignore', '.github/workflows/check.yml', 'LICENSE', 'README.md',
-  'plugin.json', 'mcp.json', 'package.json', 'contract.json', 'app-submission.json',
-  'starter-prompts.json', 'orbitpage-manage-page-skill.zip', 'media-review.json',
-  'assets/orbitpage.svg', 'assets/directory-icon.png', 'assets/composer-icon.png',
-  'assets/demo-poster.jpg', 'demo/orbitpage-chatgpt-app-demo.mp4',
+  'plugin.json', 'mcp.json', 'package.json', 'docs/contract.json', 'docs/app-submission.json',
+  'docs/starter-prompts.json', 'docs/orbitpage-manage-page-skill.zip', 'media/review.json',
+  'media/orbitpage.svg', 'media/orbitpage-lockup.svg', 'media/orbitpage-lockup-on-dark.svg',
+  'media/directory-icon.png', 'media/composer-icon.png',
+  'media/promo-poster.jpg', 'media/orbitpage-chatgpt-promo.mp4', 'media/orbitpage-chatgpt-promo.gif',
   'src/preview-widget.ts', 'skills/orbitpage-manage-page/SKILL.md',
-  'skills/orbitpage-manage-page/agents/openai.yaml', 'docs/development.md',
-  'docs/demo.md', 'scripts/check.mjs', 'scripts/preview.mjs'
+  'skills/orbitpage-manage-page/agents/openai.yaml', 'docs/README.md',
+  'scripts/check.mjs', 'scripts/preview.mjs'
 ].sort();
 function files(directory) {
   return readdirSync(directory).flatMap(name => {
@@ -34,7 +35,7 @@ assert.deepEqual(json('package.json').author, { name: 'OrbitPage', email: 'conta
 assert.deepEqual(json('mcp.json').mcpServers.orbitpage, {
   type: 'streamable-http', url: 'https://orbitpage.com/mcp', extensions: { 'com.openai': { auth: { type: 'oauth', client: { mode: 'dcr' } } } }
 });
-const contract = json('contract.json'), submission = json('app-submission.json');
+const contract = json('docs/contract.json'), submission = json('docs/app-submission.json');
 assert.equal(contract.endpoint, 'https://orbitpage.com/mcp');
 assert.equal(contract.tools.length, 9);
 assert.deepEqual(contract.tools.map(tool => tool.name).sort(), Object.keys(submission.tools).sort());
@@ -58,8 +59,21 @@ for (const file of expected.filter(file => /\.(?:json|md|ts|mjs|yaml|yml)$/.test
   assert(!/(?:sk-(?:proj-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN (?:(?:RSA|EC|OPENSSH) )?PRIVATE KEY-----)/.test(text), `Secret-looking literal in ${file}`);
   assert(!/C:\\Users\\|E:\\Sito\\|OrbiPage-SaaS|FIREBASE_ADMIN_PRIVATE_KEY/.test(text), `Private environment material in ${file}`);
 }
-const media = json('media-review.json');
-const bytes = readFileSync(join(root, media.file));
-assert.equal(bytes.length, media.bytes); assert.equal(hash(bytes), media.sha256);
-assert.equal(bytes.subarray(4, 8).toString(), 'ftyp');
-console.log(`Public integration package OK: ${expected.length} reviewed files, 9 tool contracts, read-only widget and verified demo bytes.`);
+const media = json('media/review.json');
+assert.deepEqual(media.files.map(asset => asset.file).sort(), [
+  'media/orbitpage-chatgpt-promo.gif', 'media/orbitpage-chatgpt-promo.mp4', 'media/promo-poster.jpg'
+]);
+for (const asset of media.files) {
+  assert(expected.includes(asset.file), `Unreviewed media path: ${asset.file}`);
+  const bytes = readFileSync(join(root, asset.file));
+  assert.equal(bytes.length, asset.bytes); assert.equal(hash(bytes), asset.sha256);
+  if (asset.file.endsWith('.mp4')) assert.equal(bytes.subarray(4, 8).toString(), 'ftyp');
+  if (asset.file.endsWith('.gif')) assert.match(bytes.subarray(0, 6).toString(), /^GIF8[79]a$/);
+}
+for (const file of ['README.md', 'docs/README.md']) {
+  const markdown = readFileSync(join(root, file), 'utf8');
+  for (const match of markdown.matchAll(/(?:\]\(|(?:src|srcset)=")(\.{1,2}\/[^\s)"#]+)/g)) {
+    assert(existsSync(resolve(root, dirname(file), decodeURIComponent(match[1]))), `Broken local link in ${file}: ${match[1]}`);
+  }
+}
+console.log(`Public integration package OK: ${expected.length} reviewed files, 9 tool contracts, read-only widget and verified promo bytes.`);

@@ -1,0 +1,28 @@
+{
+  "durationSeconds": 30,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "language": "en",
+  "files": [
+    {
+      "file": "media/orbitpage-chatgpt-promo.mp4",
+      "bytes": 2566748,
+      "sha256": "61cbdc9c0c32197f136b82d93c4ff77dfd405ed12f5f816aa989668091f8995b"
+    },
+    {
+      "file": "media/orbitpage-chatgpt-promo.gif",
+      "bytes": 917785,
+      "sha256": "0d199071390d9c6327a0297489409ebfa2353812d52b01b4bc4b58cd21d2c0b8"
+    },
+    {
+      "file": "media/promo-poster.jpg",
+      "bytes": 94448,
+      "sha256": "7177935553091a08ee961ae2561e150b63ff98c4b91b64f5381b342fd26a3280"
+    }
+  ],
+  "review": "All four scenes inspected at full resolution; final export inspected in a one-second contact sheet. Fictional creator demo and actual production preview widget, enlarged for video. No account details, identifiers or credentials.",
+  "illustration": "Conversation, local browser-DOM edits and publication confirmation illustrate the workflow; no authenticated write or publication was executed.",
+  "audio": "Existing OrbitPage English product-film instrumental, excerpted with lower volume and new fades.",
+  "provenance": "New promo export, separate from the unchanged private provider-review master. Official light/dark OrbitPage lockups and website navy/blue/paper palette."
+}

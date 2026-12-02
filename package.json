@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Public OrbitPage integration package for ChatGPT: skill, MCP contract, preview widget and demo.",
+  "description": "OrbitPage for ChatGPT: agent skill, MCP contract, preview widget and app promo.",
   "author": { "name": "OrbitPage", "email": "contact@orbitpage.com", "url": "https://orbitpage.com" },
   "repository": { "type": "git", "url": "https://github.com/paoloronco/orbitpage-chatgpt-app.git" },
   "homepage": "https://orbitpage.com",

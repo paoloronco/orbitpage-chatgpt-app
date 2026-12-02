@@ -1,9 +1,10 @@
 * text=auto eol=lf
 *.png -text
 *.jpg -text
+*.gif -text
 *.mp4 -text
 *.zip -text
 src/preview-widget.ts -text
 skills/** -text
-app-submission.json -text
-starter-prompts.json -text
+docs/app-submission.json -text
+docs/starter-prompts.json -text
