@@ -13,8 +13,11 @@ review the preview, then approve what to save or publish.
 <a href="https://chatgpt.com/plugins/plugin_asdk_app_6a72f9db2440819182e2a20ea276ce9b?q=orbitpage">
   <img src="./media/open-in-chatgpt.png" alt="Open OrbitPage App in ChatGPT" width="392" height="91" />
 </a>
+<a href="https://orbitpage.com">
+  <img src="./media/orbitpage-website.png" alt="OrbitPage Website" width="392" height="91" />
+</a>
 
-[OrbitPage website](https://orbitpage.com) · [Watch the promo](./media/orbitpage-chatgpt-promo.mp4)
+[Watch the promo](./media/orbitpage-chatgpt-promo.mp4)
 
 [![OrbitPage for ChatGPT: request an edit, review it and approve publication](./media/orbitpage-chatgpt-promo.gif)](./media/orbitpage-chatgpt-promo.mp4)
 

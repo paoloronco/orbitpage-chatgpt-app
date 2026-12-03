@@ -13,6 +13,7 @@ const expected = [
   'docs/starter-prompts.json', 'docs/orbitpage-manage-page-skill.zip', 'media/review.json',
   'media/orbitpage.svg', 'media/orbitpage-lockup.svg', 'media/orbitpage-lockup-on-dark.svg',
   'media/directory-icon.png', 'media/composer-icon.png', 'media/open-in-chatgpt.png',
+  'media/orbitpage-website.png',
   'media/promo-poster.jpg', 'media/orbitpage-chatgpt-promo.mp4', 'media/orbitpage-chatgpt-promo.gif',
   'src/preview-widget.ts', 'skills/orbitpage-manage-page/SKILL.md',
   'skills/orbitpage-manage-page/agents/openai.yaml', 'docs/README.md',
