@@ -7,22 +7,26 @@
   "files": [
     {
       "file": "media/orbitpage-chatgpt-promo.mp4",
-      "bytes": 1388056,
-      "sha256": "4fc54d308a8f9e1bc9c7945760008ed7f1918d43f2223efb0a390cbf857cdcbf"
+      "bytes": 1573910,
+      "sha256": "66877a17ae456072e7701f37499e1c54e711d5ab4c1767f06699257c38842d3b"
     },
     {
       "file": "media/orbitpage-chatgpt-promo.gif",
-      "bytes": 1629197,
-      "sha256": "dc52ad1cb033e2daaa66c632beb32fc54623e5591a07d089e4c703ae11d47a30"
+      "bytes": 1811817,
+      "sha256": "c7080a14924d0ca20032b86291e7a1c782cd7fc55acdce979c8b3c47c1c9ad92"
     },
     {
       "file": "media/promo-poster.jpg",
-      "bytes": 127875,
-      "sha256": "fe7dffb18b104a7b1fd9f0f2f3752784af0abeea3cf6c537c17fcc02c49cef31"
+      "bytes": 55845,
+      "sha256": "1d2581222ab7dc12d5bd35dca22e90defbff0e38e0def2a4df9d713bd0b2c65e"
     }
   ],
-  "review": "Five full-resolution frames across the continuous conversation and a half-second contact sheet of the final export. Actual fictional creator-demo cards with enlarged text. No private account details or credentials.",
-  "illustration": "ChatGPT-style mockup: one request, proposed edit, explicit approval, animated card reordering and publication reply. The actual demo cards are captured read-only; no authenticated write or publication was executed.",
+  "review": "Seven full-resolution frames across the full-screen opening, reframe, proposal and result; half-second contact sheet of the final export. Opening uses a public desktop ChatGPT UI reference. No private account details or credentials.",
+  "illustration": "ChatGPT-style mockup with sidebar, centered composer and official wordmark; full-frame opening reframes into one conversation beside the page. Explicit approval precedes the animated edit. Actual fictional creator-demo card captures; no authenticated write or publication was executed.",
   "audio": "No audio track.",
-  "provenance": "14-second continuous Remotion recut replacing the previous four-scene promo. Official OrbitPage SVG logo and website Inter font, navy, blue and paper colours. Original provider-review master remains unchanged."
+  "provenance": "14-second Remotion promo. Original ChatGPT inline wordmark from its public website; unchanged black Blossom vector from the official OpenAI brand diagram. Official OrbitPage SVG logo and website palette. Original provider-review master remains unchanged.",
+  "brandSources": [
+    "https://chatgpt.com/",
+    "https://openai.com/brand/"
+  ]
 }

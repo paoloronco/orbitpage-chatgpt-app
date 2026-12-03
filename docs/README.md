@@ -95,11 +95,17 @@ It uses the official OrbitPage logo, website palette and readable text. The
 button, subject to the reader's [GitHub motion preferences](https://docs.github.com/en/account-and-profile/how-tos/account-settings/managing-accessibility-settings#managing-motion).
 Click it to open the full-resolution MP4. The promo has no audio track.
 
-The ChatGPT interface and conversation are illustrative mockups. The adjacent
-page uses captures of OrbitPage's fictional creator demo, with enlarged card
-text and animated reordering. The requested edit follows explicit approval;
-this is not a recording of an authenticated write or publication. No account,
-workspace identifier, token or customer content is shown.
+The opening recreates the desktop ChatGPT layout with its sidebar, header and
+central composer, then makes room for the page alongside the conversation.
+The ChatGPT wordmark and OpenAI Blossom use original vector geometry from the
+public ChatGPT page and [OpenAI's brand assets](https://openai.com/brand/).
+These marks belong to OpenAI.
+
+The interface and conversation are illustrative mockups. The page uses captures
+of OrbitPage's fictional creator demo, with enlarged card text and animated
+reordering. The requested edit follows explicit approval; this is not a recording
+of an authenticated write or publication. No private account, workspace
+identifier, token or customer content is shown.
 
 This promo is separate from the original provider-review walkthrough. Its
 replacement here does not update a directory submission. The review record
