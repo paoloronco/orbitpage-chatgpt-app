@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./media/orbitpage-lockup-on-dark.svg" />
-    <img src="./media/orbitpage-lockup.svg" width="306" alt="OrbitPage" />
+    <source media="(prefers-color-scheme: dark)" srcset="./media/orbitpage-chatgpt-header-dark-2a20aa2296.png" />
+    <img src="./media/orbitpage-chatgpt-header-light-7aac6f6224.png" width="800" alt="OrbitPage for ChatGPT" />
   </picture>
 </p>
 
